@@ -1,0 +1,441 @@
+/* ========== CSS ЗМІННІ ========== */
+:root {
+    --color-primary: #1B4F72;
+    --color-accent: #2ECC71;
+    --color-bg: #F4F9F9;
+    --color-text: #2C3E50;
+    --color-white: #FFFFFF;
+    --color-border: #DCE4EC;
+    
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== ГЛОБАЛЬНІ СТИЛІ (Mobile First) ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    padding: var(--spacing-sm);
+}
+
+/* Типографіка з clamp() */
+h1 {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: var(--spacing-sm);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 700;
+    color: var(--color-primary);
+    border-bottom: 3px solid var(--color-accent);
+    display: inline-block;
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+h3 {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 600;
+    margin-top: var(--spacing-lg);
+    color: var(--color-primary);
+}
+
+p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========== ШАПКА ========== */
+.page-header {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+.page-header h1 {
+    color: var(--color-white);
+    border-bottom: none;
+}
+
+/* ========== НАВІГАЦІЯ ========== */
+.main-nav {
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-link {
+    display: block;
+    padding: var(--spacing-md);
+    text-decoration: none;
+    color: var(--color-text);
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    border-radius: var(--radius-md);
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    outline: none;
+}
+
+.nav-link[aria-current="page"] {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* ========== CSS GRID ДЛЯ MAIN ========== */
+.main-grid {
+    display: grid;
+    grid-template-areas:
+        "about"
+        "courses"
+        "search"
+        "schedule"
+        "sidebar"
+        "gallery"
+        "contact";
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.about-section { grid-area: about; }
+.courses-section { grid-area: courses; }
+.search-section { grid-area: search; }
+.schedule-section { grid-area: schedule; }
+.sidebar { grid-area: sidebar; }
+.gallery-section { grid-area: gallery; }
+.contact-section { grid-area: contact; }
+
+/* ========== БІЧНА ПАНЕЛЬ ========== */
+.sidebar {
+    background-color: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.announcements {
+    list-style: none;
+    padding-left: 0;
+}
+
+.announcements li {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contact-info {
+    font-style: normal;
+    margin-bottom: var(--spacing-lg);
+    background-color: var(--color-bg);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+}
+
+/* ========== КНОПКИ ========== */
+.btn {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    border: none;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+    outline: 2px solid var(--color-accent);
+}
+
+/* ========== ТАБЛИЦЯ ========== */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-white);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.schedule-table caption {
+    padding: var(--spacing-md);
+    font-weight: 700;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.schedule-table th,
+.schedule-table td {
+    padding: var(--spacing-sm);
+    text-align: left;
+    border: 1px solid var(--color-border);
+}
+
+.schedule-table th {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.schedule-table tbody tr:nth-child(even) {
+    background-color: #E8F4F0;
+}
+
+/* ========== СЕКЦІЯ ПОШУКУ (LAB4) ========== */
+.search-section {
+    background-color: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.search-input {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: 1rem;
+    font-family: inherit;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.3s ease;
+    margin-bottom: var(--spacing-md);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.search-counter {
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-md);
+    display: inline-block;
+}
+
+.search-results {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.course-card {
+    background-color: var(--color-bg);
+    border-left: 4px solid var(--color-accent);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+    transform: translateX(5px);
+    box-shadow: var(--shadow-sm);
+}
+
+.course-card h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.course-card .course-details {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: var(--spacing-sm);
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.course-card .course-details span {
+    background-color: var(--color-white);
+    padding: 0.2rem 0.5rem;
+    border-radius: 20px;
+}
+
+.no-results {
+    text-align: center;
+    padding: var(--spacing-xl);
+    color: #999;
+    font-style: italic;
+}
+
+.register-message {
+    margin-top: var(--spacing-md);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.register-message.success {
+    background-color: #D5F5E3;
+    color: #27AE60;
+}
+
+/* ========== ГАЛЕРЕЯ ========== */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+}
+
+.gallery-card {
+    background-color: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    padding: var(--spacing-md);
+    text-align: center;
+    animation: pulse 0.6s ease-in-out both;
+}
+
+.gallery-card:nth-child(1) { animation-delay: 0s; }
+.gallery-card:nth-child(2) { animation-delay: 0.1s; }
+.gallery-card:nth-child(3) { animation-delay: 0.2s; }
+.gallery-card:nth-child(4) { animation-delay: 0.3s; }
+.gallery-card:nth-child(5) { animation-delay: 0.4s; }
+.gallery-card:nth-child(6) { animation-delay: 0.5s; }
+.gallery-card:nth-child(7) { animation-delay: 0.6s; }
+.gallery-card:nth-child(8) { animation-delay: 0.7s; }
+.gallery-card:nth-child(9) { animation-delay: 0.8s; }
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.05); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.gallery-img {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ========== МУЛЬТИМЕДІА ========== */
+.media-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+}
+
+.responsive-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.image-figure {
+    margin: 0;
+    text-align: center;
+}
+
+.external-link {
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-accent);
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+/* ========== ПІДВАЛ ========== */
+.page-footer {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-lg);
+}
+
+/* ========== АДАПТИВНІСТЬ ========== */
+@media (min-width: 576px) {
+    body { padding: var(--spacing-md); }
+    .nav-list { flex-direction: row; justify-content: center; gap: var(--spacing-md); }
+    .nav-link { padding: var(--spacing-sm) var(--spacing-md); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .search-results { grid-template-columns: repeat(2, 1fr); }
+    .media-gallery { flex-direction: row; justify-content: center; }
+}
+
+@media (min-width: 768px) {
+    .main-grid {
+        grid-template-areas:
+            "about about"
+            "courses courses"
+            "search search"
+            "schedule sidebar"
+            "gallery gallery"
+            "contact contact";
+        grid-template-columns: 1fr 300px;
+    }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .gallery-card.card-span-full { grid-column: 1 / -1; }
+    .search-results { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .main-grid {
+        grid-template-areas:
+            "about about sidebar"
+            "courses courses sidebar"
+            "search search sidebar"
+            "schedule schedule sidebar"
+            "gallery gallery gallery"
+            "contact contact contact";
+        grid-template-columns: 1fr 1fr 300px;
+    }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: var(--spacing-xl); }
+    .search-results { grid-template-columns: repeat(3, 1fr); }
+    body { max-width: 1280px; margin: 0 auto; padding: var(--spacing-lg); }
+}
